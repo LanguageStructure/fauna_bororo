@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividades Bororo · Boe Eno Moto</title>
+<meta name="description" content="Atividades para crianças com o alfabeto Bororo: vogais e consoantes com objetos e animais.">
+<link rel="stylesheet" href="atividades.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Atividades Bororo</h1>
+  <p>Vogais e consoantes do alfabeto Bororo com objetos do dia a dia e animais · Plataforma Boe Eno Moto</p>
+  <div class="faixa"></div>
+</header>
+<main>
+  <h2>O alfabeto Bororo</h2>
+  <p>17 letras. As <b style="color:var(--urucum)">vogais</b> estão em vermelho e as <b>consoantes</b> em preto.</p>
+  <div class="alfabeto" id="alfabeto"></div>
+
+  <div class="cartoes">
+    <a class="cartao" href="so-vogais.html">
+      <h2>Só as vogais</h2>
+      <p>Cada palavra aparece só com as vogais. Olhe a imagem e descubra qual é a palavra.</p>
+      <div class="exemplo" id="ex-v"></div>
+    </a>
+    <a class="cartao" href="so-consoantes.html">
+      <h2>Só as consoantes</h2>
+      <p>Agora as palavras aparecem só com as consoantes. Qual delas combina com a imagem?</p>
+      <div class="exemplo" id="ex-c"></div>
+    </a>
+  </div>
+
+  <p class="nota" style="margin-top:28px">Cada atividade tem dois temas (<b>Objetos</b> e <b>Animais</b>) e imprime uma ficha A4 com gabarito.
+  As palavras vêm do dicionário da Plataforma Boe Eno Moto e do banco de dados Fauna Bororo.
+  As grafias ainda serão conferidas por professoras e professores Boe. Só entram objetos Bororo atestados no dicionário e na Enciclopédia Bororo; os desenhos são provisórios.</p>
+</main>
+<footer class="rodape">Plataforma Boe Eno Moto · LALIET · UNIFACC-MT · uso educativo, distribuição gratuita.</footer>
+<script src="dados.js"></script>
+<script>
+  const azul = (w, f) => [...w].map(l => {
+    const v = VOGAIS.includes(l);
+    return f(v) ? `<span class="letra ${v ? "v" : "c"}">${l}</span>` : `<span class="letra oculta">_</span>`;
+  }).join("");
+  document.getElementById("alfabeto").innerHTML = ALFABETO.map(l =>
+    `<span class="letra ${VOGAIS.includes(l) ? "v" : "c"}" style="font-size:24px">${l}</span>`).join("");
+  document.getElementById("ex-v").innerHTML = azul("pori", v => v);
+  document.getElementById("ex-c").innerHTML = azul("pori", v => !v);
+</script>
+</body>
+</html>

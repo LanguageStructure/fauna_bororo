@@ -1,0 +1,114 @@
+/* Atividades Bororo — cores da Plataforma Boe Eno Moto (CULTURA.md do boeenomoto):
+   argila branca (fundo), carvão (texto), urucum (títulos/botões), pena amarela (destaques). */
+:root {
+  --fundo: #F4F1EA;
+  --texto: #111827;
+  --urucum: #C81F2D;
+  --pena: #D4A03A;
+  --cinza: #6B6F5A;
+  --papel: #FFFDF8;
+  --verde: #2F7D4F;
+  --raio: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+a { color: var(--urucum); }
+.faixa { height: 10px; background: repeating-linear-gradient(90deg, var(--urucum) 0 22px, transparent 22px 34px); margin: 10px 0 18px; }
+
+header.topo { max-width: 980px; margin: 0 auto; padding: 18px 20px 0; }
+header.topo .volta { font-size: 15px; text-decoration: none; }
+header.topo h1 { margin: 6px 0 2px; color: var(--urucum); font-size: clamp(28px, 5vw, 42px); line-height: 1.1; }
+header.topo p { margin: 0; color: var(--cinza); }
+main { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* ---------- capa ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cartao { background: var(--papel); border-radius: var(--raio); padding: 22px; text-decoration: none; color: inherit;
+  box-shadow: 0 2px 0 rgba(0,0,0,.08); border: 3px solid transparent; transition: transform .15s, border-color .15s; display: block; }
+.cartao:hover, .cartao:focus-visible { transform: translateY(-3px); border-color: var(--pena); }
+.cartao h2 { margin: 0 0 6px; color: var(--urucum); }
+.cartao .exemplo { display: flex; gap: 6px; margin: 14px 0; flex-wrap: wrap; }
+.alfabeto { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; }
+.nota { font-size: 15px; color: var(--cinza); }
+
+/* ---------- letras (azulejos) ---------- */
+.letra { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 2em; border-radius: 8px;
+  font-weight: 800; font-size: 1em; text-transform: lowercase; }
+.letra.v { background: var(--urucum); color: #fff; }
+.letra.c { background: var(--texto); color: #fff; }
+.letra.oculta { background: transparent; border: 2.5px dashed #B7B3A3; color: transparent; }
+.letra.revelada { animation: aparece .35s ease-out; }
+@keyframes aparece { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- jogo ---------- */
+.temas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.temas button, .acoes button, .btn {
+  font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer;
+  background: var(--papel); color: var(--texto); box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+.temas button[aria-pressed="true"] { background: var(--urucum); color: #fff; }
+.btn.principal { background: var(--urucum); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+.progresso { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
+.progresso span { width: 16px; height: 16px; border-radius: 50%; background: #DDD7C6; }
+.progresso span.feito { background: var(--pena); }
+.progresso span.agora { outline: 3px solid var(--urucum); outline-offset: 2px; }
+
+.palco { display: grid; grid-template-columns: minmax(240px, 420px) 1fr; gap: 24px; align-items: start;
+  background: var(--papel); border-radius: var(--raio); padding: 22px; }
+@media (max-width: 680px) { .palco { grid-template-columns: 1fr; } }
+.figura { margin: 0; }
+.figura img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #F4E9D2; display: block; }
+.figura figcaption { font-size: 12px; color: var(--cinza); margin-top: 6px; }
+.pergunta { margin: 0 0 14px; font-size: 20px; }
+.opcoes { display: grid; gap: 12px; }
+.opcao { font: inherit; font-size: 26px; background: var(--fundo); border: 3px solid transparent; border-radius: 16px;
+  padding: 12px 14px; cursor: pointer; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.opcao:hover:not(:disabled), .opcao:focus-visible { border-color: var(--pena); }
+.opcao.certa { border-color: var(--verde); background: #E3F1E8; }
+.opcao.errada { opacity: .45; animation: treme .3s; }
+.opcao:disabled { cursor: default; }
+@keyframes treme { 25% { transform: translateX(-6px);} 75% { transform: translateX(6px);} }
+
+.resposta { margin-top: 18px; min-height: 92px; }
+.resposta .palavra { font-size: 34px; font-weight: 900; color: var(--urucum); letter-spacing: .02em; }
+.resposta .pt { color: var(--cinza); }
+.ouvir { font: inherit; border: 0; background: var(--pena); color: var(--texto); border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer; margin-left: 8px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.fim { text-align: center; background: var(--papel); border-radius: var(--raio); padding: 30px 20px; }
+.fim .estrelas { font-size: 48px; color: var(--pena); letter-spacing: 6px; }
+
+footer.rodape { max-width: 980px; margin: 0 auto; padding: 0 20px 30px; font-size: 13px; color: var(--cinza); }
+
+/* ---------- ficha para imprimir (A4) ---------- */
+.ficha { display: none; }
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  header.topo, main, footer.rodape { display: none !important; }
+  .ficha { display: block; }
+  .folha { page-break-after: always; break-after: page; }
+  .folha:last-child { page-break-after: auto; break-after: auto; }
+  .ficha h1 { color: var(--urucum); font-size: 20pt; margin: 0; }
+  .ficha .faixa { margin: 6px 0 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ficha .campos { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 10px; font-size: 11pt; margin-bottom: 8px; }
+  .ficha .campos span { border-bottom: 1px solid #999; padding-bottom: 2px; }
+  .ficha .instr { font-size: 12pt; margin: 4px 0 10px; }
+  .ficha .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 8mm; }
+  .ficha .item { display: grid; grid-template-columns: 40mm 1fr; gap: 4mm; align-items: center; break-inside: avoid; }
+  .ficha .item img { width: 40mm; height: 30mm; object-fit: cover; border-radius: 4mm; }
+  .ficha .item ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8mm; }
+  .ficha .item li { font-size: 14pt; font-weight: 800; letter-spacing: .08em; white-space: nowrap; border: 1.5px solid #bbb; border-radius: 3mm; padding: .6mm 3mm; font-family: "Courier New", monospace; }
+  .ficha .item li.certa { border: 2.5px solid var(--urucum); }
+  .ficha .item .n { font-size: 10pt; color: #666; }
+  .ficha .creditos { font-size: 6.5pt; color: #666; margin-top: 3mm; line-height: 1.25; }
+  .letra, .ficha * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
